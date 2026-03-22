@@ -1,0 +1,22 @@
+export default class Produto {
+  constructor(id, nome, preco, quantidade) {
+    this.id = id;
+    this.nome = nome;
+    this.preco = preco;
+    this.quantidade = quantidade;
+  }
+
+  validar() {
+    if (!this.nome || this.nome.trim() === "") {
+      throw new Error("Nome do produto é obrigatório.");
+    }
+
+    if (isNaN(this.preco) || this.preco <= 0) {
+      throw new Error("Preço inválido.");
+    }
+
+    if (!Number.isInteger(this.quantidade) || this.quantidade < 0) {
+      throw new Error("Quantidade inválida.");
+    }
+  }
+}
